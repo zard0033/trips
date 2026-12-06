@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  themeColor: string;
+  fontsHref?: string;
+}
+const { title, description, themeColor, fontsHref } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={themeColor} />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    {fontsHref && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href={fontsHref} />
+      </>
+    )}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

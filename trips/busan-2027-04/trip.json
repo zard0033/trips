@@ -1,0 +1,109 @@
+{
+  "title": "釜山",
+  "subtitle": "5天4夜",
+  "start": "2027-04-10",
+  "end": "2027-04-14",
+  "timezone": "Asia/Seoul",
+  "location": { "latitude": 35.1796, "longitude": 129.0756 },
+  "currency": { "code": "KRW", "symbol": "₩" },
+  "flights": [
+    { "label": "去程", "time": "4/10 11:10", "detail": "抵達金海機場" },
+    { "label": "回程", "time": "4/14 20:00", "detail": "金海機場起飛" }
+  ],
+  "hotel": {
+    "name": null,
+    "area": "西面",
+    "note": "4 晚總價 NT$15,000 以內。候選：Avani Central Busan、阿班 Arban、索拉利亞西鐵、東橫 INN 西面。"
+  },
+  "todos": [
+    { "text": "訂天空膠囊列車（4/12 週一，尾浦往青沙浦）", "when": "2027 年 3 月中", "done": false },
+    { "text": "決定飯店並下訂", "when": null, "done": false },
+    { "text": "確認 4/10 新世界百貨是否公休（Spa Land 跟著休）", "when": null, "done": false },
+    { "text": "手機裝 Naver Map 和 Catch Table", "when": "出發前", "done": false }
+  ],
+  "days": [
+    {
+      "date": "2027-04-10",
+      "title": "汗蒸幕與無人機",
+      "transit": "輕軌＋2 號線",
+      "booking": "豚笑 Catch Table 抽號",
+      "backup": "下雨：Spa Land 跟 Day 4 對調。",
+      "stops": [
+        { "time": "11:10", "name": "金海機場落地", "kind": "stop", "note": "輕軌到沙上，出站後轉 2 號線往西面，約 1 小時。", "map": "김해국제공항" },
+        { "time": "13:00", "name": "西面放行李・豬肉湯飯", "kind": "supply", "note": "安木或松亭三代豬肉湯飯。", "map": "서면역" },
+        { "time": "14:30", "name": "新世界 Spa Land", "kind": "main", "note": "2 號線 Centum City 站。一次最多待 4 小時，超時另外加錢；週六人多。", "map": "스파랜드 센텀시티" },
+        { "time": "18:30", "name": "廣安里晚餐", "kind": "stop", "note": "豚笑（炸豬排）或水邊豬肉湯飯廣安里本店。", "booking": "豚笑要先用 Catch Table 抽號", "map": "광안리해수욕장" },
+        { "time": "20:00", "name": "廣安里無人機秀", "kind": "main", "note": "每週六 20:00、22:00。可能因天氣取消，前一天或當天公告。", "map": "광안리해수욕장" }
+      ]
+    },
+    {
+      "date": "2027-04-11",
+      "title": "南浦老街",
+      "transit": "1 號線（西面↔南浦）",
+      "booking": null,
+      "backup": null,
+      "stops": [
+        { "time": "早上", "name": "甘川洞文化村", "kind": "main", "note": "早點去，人比較少。", "map": "감천문화마을" },
+        { "time": "中午", "name": "札嘎其市場午餐", "kind": "supply", "map": "자갈치시장" },
+        { "time": "下午", "name": "南浦洞・BIFF 廣場・國際市場", "kind": "stop", "note": "BIFF 廣場的糖餅很有名。", "map": "BIFF광장" },
+        { "time": "傍晚", "name": "釜山塔", "kind": "main", "note": "在龍頭山公園，看夜景。", "map": "부산타워" },
+        { "time": "晚上", "name": "南浦晚餐", "kind": "supply", "note": "南浦雪濃湯。", "map": "남포동" }
+      ]
+    },
+    {
+      "date": "2027-04-12",
+      "title": "海岸列車",
+      "transit": "2 號線到海雲台",
+      "booking": "天空膠囊列車（待訂）",
+      "backup": null,
+      "stops": [
+        { "time": "上午", "name": "天空膠囊列車", "kind": "main", "note": "尾浦搭到青沙浦，靠海那側視野比較好。", "booking": "官網預約，3 月中開訂（開放時間待確認）", "map": "해운대 블루라인파크 미포정거장" },
+        { "time": "中午", "name": "松亭 31cm 海鮮刀削麵", "kind": "supply", "note": "青沙浦換海岸列車到松亭。", "map": "송정해수욕장" },
+        { "time": "下午", "name": "海雲台海水浴場・海雲台市場", "kind": "stop", "note": "名品糖餅，排隊約 15 分鐘。", "map": "해운대시장" },
+        { "time": "傍晚", "name": "BUSAN X the SKY", "kind": "main", "note": "看夕陽和夜景。", "map": "부산엑스더스카이" }
+      ]
+    },
+    {
+      "date": "2027-04-13",
+      "title": "影島海邊",
+      "transit": null,
+      "booking": null,
+      "backup": "想輕鬆一點：改成廣安里散步加咖啡廳。",
+      "stops": [
+        { "time": "上午", "name": "白淺灘文化村", "kind": "main", "note": "海邊步道和咖啡廳。", "map": "흰여울문화마을" },
+        { "time": "下午", "name": "Arte Museum Busan", "kind": "stop", "map": "아르떼뮤지엄 부산" },
+        { "time": "傍晚", "name": "松島海上纜車", "kind": "main", "note": "看夕陽。", "map": "송도해상케이블카" }
+      ]
+    },
+    {
+      "date": "2027-04-14",
+      "title": "最後採買",
+      "transit": "2 號線＋輕軌",
+      "booking": null,
+      "backup": null,
+      "stops": [
+        { "time": "上午", "name": "退房、寄放行李", "kind": "supply" },
+        { "time": "上午", "name": "田浦咖啡街", "kind": "stop", "map": "전포카페거리" },
+        { "time": "中午", "name": "西面最後採買", "kind": "stop", "note": "Olive Young：Naver Map 搜「올리브영 서면」找最近的店。", "map": "올리브영 서면" },
+        { "time": "17:00", "name": "回飯店拿行李出發", "kind": "supply" },
+        { "time": "18:00", "name": "抵達金海機場", "kind": "main", "note": "20:00 起飛。", "map": "김해국제공항" }
+      ]
+    }
+  ],
+  "food": [
+    { "name": "安木", "area": "西面", "dish": "豬肉湯飯", "verdict": "米其林推薦，湯頭濃郁；飯已經泡在湯裡，不用另點白飯。", "source": "Dcard", "url": "https://www.dcard.tw/f/travel/p/262020944" },
+    { "name": "水邊最高豬肉湯飯", "area": "廣安里", "dish": "豬肉湯飯", "verdict": "推薦加大量韭菜。", "source": "Dcard", "url": "https://www.dcard.tw/f/travel/p/262020944" },
+    { "name": "松亭三代豬肉湯飯", "area": "西面", "dish": "豬肉湯飯", "verdict": "1946 年開業，24 小時營業，湯濃、偏油。", "source": "攻略文", "url": "https://www.funliday.com/posts/?p=32316" },
+    { "name": "31cm 海鮮刀削麵", "area": "松亭", "dish": "海鮮刀削麵", "verdict": "膠囊列車那天的路線上。", "source": "PTT", "url": "https://www.ptt.cc/bbs/Korea_Travel/M.1796098949.A.57D.html" },
+    { "name": "豚笑", "area": "廣安里", "dish": "炸豬排", "verdict": "「完全是下次會回訪的程度」，一定要先用 Catch Table 抽號。", "source": "Dcard", "url": "https://www.dcard.tw/f/travel/p/262020944" },
+    { "name": "文化烤腸", "area": "西面", "dish": "烤牛腸", "verdict": "阿姨現烤、開到凌晨；兩人點三人份約 ₩80,000。", "source": "攻略文", "url": "https://creatrip.com/news/798" },
+    { "name": "西面冷麵", "area": "西面", "dish": "辣拌冷麵、餃子", "verdict": "很辣但停不下來，太辣就吃餃子。", "source": "Dcard", "url": "https://www.dcard.tw/f/korea_travel/p/259019875" },
+    { "name": "南浦雪濃湯", "area": "南浦", "dish": "雪濃湯", "verdict": "泡菜是那趟吃到最好吃的；不喜歡豬味可以吃這個。", "source": "Dcard", "url": "https://www.dcard.tw/f/korea_travel/p/259019875" },
+    { "name": "尾浦家", "area": "廣安里", "dish": "海鮮", "verdict": "PTT 遊記在廣安里吃的海鮮店。", "source": "PTT", "url": "https://www.ptt.cc/bbs/Korea_Travel/M.1796098949.A.57D.html" },
+    { "name": "溫香", "area": "廣安里", "dish": "手工蕎麥麵", "verdict": "有繁體中文菜單。", "source": "Dcard", "url": "https://www.dcard.tw/f/travel/p/262020944" },
+    { "name": "味贊王", "area": "西面", "dish": "烤肉", "verdict": "店員幫烤，好吃但不驚艷。", "source": "Dcard", "url": "https://www.dcard.tw/f/korea_travel/p/259019875" },
+    { "name": "BAKE BACK", "area": "廣安里", "dish": "麻糬麵包", "verdict": "作者私心推薦；只開 11:00–18:00。", "source": "Dcard", "url": "https://www.dcard.tw/f/travel/p/262020944" },
+    { "name": "Baguette Factory", "area": "西面", "dish": "奶油鹼水麵包", "verdict": "晚去會賣光。", "source": "Dcard", "url": "https://www.dcard.tw/f/travel/p/262020944" },
+    { "name": "海雲台名品糖餅", "area": "海雲台", "dish": "糖餅", "verdict": "排隊約 15 分鐘。", "source": "Dcard", "url": "https://www.dcard.tw/f/korea_travel/p/259019875" }
+  ]
+}

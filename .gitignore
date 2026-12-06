@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.impeccable/shots/
+.impeccable/review/
+.impeccable/*.log
+.omc/
+.impeccable/capture.mjs
+.impeccable/probe.mjs
+.impeccable/round1.json
+.impeccable/briefs/
+trips/fukuoka-2027-05/

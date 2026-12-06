@@ -1,0 +1,40 @@
+---
+import type { Stop } from '../../lib/trip';
+import { naverMapUrl } from '../../lib/trip';
+
+interface Props {
+  stop: Stop;
+  /** 頁面內的元素 id（依位置） */
+  id: string;
+  /** 蓋章存檔用的 key，跟位置無關，行程插入新站也不會蓋錯 */
+  stampId: string;
+}
+const { stop, id, stampId } = Astro.props;
+const isClock = /^\d{2}:\d{2}$/.test(stop.time);
+---
+<li class={`stop stop--${stop.kind}`} data-time={stop.time}>
+  <div class="stop-time">
+    <span class:list={['time', { 'time--word': !isClock }]}>{stop.time}</span>
+    <span class="stair" aria-hidden="true" data-stair></span>
+  </div>
+  <article class="house" aria-labelledby={`${id}-name`}>
+    <p class="next-tag">下一站</p>
+    <h3 id={`${id}-name`}>{stop.name}</h3>
+    {stop.note && <p class="note">{stop.note}</p>}
+    {stop.booking && (
+      <p class="booking">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5" /><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" /></svg>
+        <span><span class="visually-hidden">訂位：</span>{stop.booking}</span>
+      </p>
+    )}
+    {stop.map && (
+      <a class="map-link" href={naverMapUrl(stop.map)} target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4.2-4.5-7.7a4.5 4.5 0 0 1 9 0c0 3.5-4.5 7.7-4.5 7.7Z" /><circle cx="8" cy="6.8" r="1.6" /></svg>
+        Naver 地圖<span class="visually-hidden">：{stop.name}（新分頁）</span>
+      </a>
+    )}
+    <button type="button" class="stamp" data-stamp-id={stampId} aria-label={`${stop.name}：標記為已到`}>
+      <span class="stamp-ink" aria-hidden="true">到</span>
+    </button>
+  </article>
+</li>

@@ -1,0 +1,45 @@
+---
+// 甘川洞山坡：左低右高一路往上爬，左邊留給標題。顏色依五天輪流。
+interface Props {
+  title: string;
+  dates: string;
+  subtitle: string;
+}
+const { title, dates, subtitle } = Astro.props;
+
+const W = 400;
+const H = 150;
+const colors = ['var(--day-1)', 'var(--day-2)', 'var(--day-3)', 'var(--day-4)', 'var(--day-5)', 'var(--wall)'];
+// [x, 寬, 高]，房子都從底部長上來；x 越大越高，像爬坡
+const houses: [number, number, number][] = [
+  [0, 44, 34], [44, 34, 46], [78, 30, 30], [108, 40, 56], [148, 30, 64], [178, 38, 72],
+  [216, 30, 84], [246, 40, 100], [286, 28, 112], [314, 38, 122], [352, 48, 136],
+];
+// 屋頂上的水塔
+const tanks: [number, number, number][] = [[124, 14, 66], [262, 16, 110], [366, 16, 146]];
+---
+<header class="hill">
+  <div class="hill-title">
+    <h1>{title}</h1>
+    <p><span class="num">{dates}</span><span class="sep" aria-hidden="true">·</span>{subtitle}</p>
+    <p class="countdown" data-countdown></p>
+  </div>
+  <svg class="hill-houses" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMax meet" aria-hidden="true" data-hill>
+    {tanks.map(([x, w, top]) => <rect x={x} y={H - top} width={w} height={12} rx="2" fill="var(--day-1)" />)}
+    {houses.map(([x, w, h], i) => {
+      const top = H - h;
+      const cols = Math.max(1, Math.floor((w - 8) / 14));
+      const rows = Math.max(1, Math.floor((h - 12) / 26));
+      return (
+        <g>
+          <rect x={x} y={top} width={w - 2} height={h} fill={colors[i % colors.length]} />
+          {Array.from({ length: rows }, (_, r) =>
+            Array.from({ length: cols }, (_, c) => (
+              <rect x={x + 7 + c * 14} y={top + 9 + r * 26} width="7" height="9" fill="var(--ink)" />
+            )),
+          )}
+        </g>
+      );
+    })}
+  </svg>
+</header>

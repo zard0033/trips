@@ -1,0 +1,312 @@
+/* 釜山篇：甘川洞階梯村。日色只當色塊，文字一律用墨色。 */
+:root {
+  --ground: #e7eae8;
+  --wall: #f6f7f6;
+  --ink: #1e2a3a;
+  --ink-soft: #4a5868;
+  --line: #8593a3;
+  --night: #1e2a3a;
+  --star: #f2c230;
+  --day-1: #2f7bd8;
+  --day-2: #f2c230;
+  --day-3: #ee7f9e;
+  --day-4: #4fbf9a;
+  --day-5: #8c9bab;
+  --stamp: #b4283f;
+
+  --font-wall: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  --font-plate: "Black Han Sans", "Chiron GoRound TC", sans-serif;
+  --font-read: "Noto Sans TC", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --column: 36rem;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+::selection { background: var(--star); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--day-1); outline-offset: 3px; border-radius: 2px; }
+a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.num { font-family: var(--font-plate); font-weight: 400; font-variant-numeric: tabular-nums; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ── 山坡 ── */
+.hill {
+  position: relative;
+  height: 16rem;
+  background: var(--night);
+  overflow: hidden;
+  color: var(--wall);
+}
+.hill-title { position: relative; z-index: 1; padding: 1.75rem 1.25rem 0; max-width: var(--column); margin-inline: auto; }
+.hill h1 {
+  font-family: var(--font-wall);
+  font-weight: 900;
+  font-size: clamp(3.5rem, 2.6rem + 4vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.hill p { margin-top: 0.5rem; color: var(--star); font-family: var(--font-wall); font-weight: 700; font-size: 1.05rem; }
+.hill .num { font-size: 1.15rem; letter-spacing: 0.04em; }
+.hill .sep { margin-inline: 0.5em; }
+.hill .countdown { margin-top: 0.25rem; color: #c9d3dd; font-size: 0.875rem; font-weight: 500; min-height: 1.4em; }
+.hill-houses { position: absolute; right: 0; bottom: 0; width: 100%; height: 9.5rem; }
+
+/* ── 台階分頁 ── */
+.terraces { background: var(--ground); position: sticky; top: 0; z-index: 5; }
+.terraces [role="tablist"] {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(5, 1fr);
+  gap: 4px;
+  max-width: var(--column);
+  margin-inline: auto;
+  padding: 0.25rem 0.75rem 0;
+}
+.terrace {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  min-height: 5.25rem;
+  padding: 0.35rem 0 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(2.6rem, 1fr);
+  justify-items: center;
+  align-items: end;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.terrace-num { font-family: var(--font-plate); font-size: 1.3rem; line-height: 1.1; }
+.terrace--overview .terrace-num { font-family: var(--font-wall); font-weight: 900; font-size: 1rem; }
+.terrace-day { font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
+.terrace-bar {
+  align-self: end;
+  width: 100%;
+  height: calc(1.75rem - var(--step) * 0.25rem);
+  background: var(--day, var(--ink));
+  border-radius: 2px 2px 0 0;
+  transform-origin: bottom;
+  transition: transform 0.35s var(--ease-out), filter 0.2s ease;
+  filter: saturate(0.55) brightness(1.08);
+}
+.terrace--overview .terrace-bar { background: #c9d3dd; }
+.terrace--overview[aria-selected="true"] .terrace-bar { background: var(--ink); }
+.terrace[aria-selected="true"] .terrace-bar { transform: scaleY(1.3); filter: none; }
+.terrace[aria-selected="true"] .terrace-num,
+.terrace[aria-selected="true"] .terrace-day { color: var(--ink); font-weight: 700; }
+.terrace:hover .terrace-bar { filter: none; }
+
+/* ── 面板與左右滑動 ── */
+.panels {
+  /* 讓面板內 position:absolute 的元素（例如 .visually-hidden）留在捲動容器裡，不撐高整頁 */
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  align-items: start;
+  overflow-x: auto;
+  /* 不寫的話 overflow-y 會變成 auto，軌道自己會上下捲，吃掉整頁的捲動 */
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-margin-top: 5.6rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  transition: height 0.3s var(--ease-out);
+}
+.panels::-webkit-scrollbar { display: none; }
+.panel {
+  position: relative;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: var(--wall);
+  border-top: 6px solid var(--day);
+  padding: 1.25rem 1.25rem 2rem;
+  min-width: 0;
+}
+.panel > * { max-width: var(--column); margin-inline: auto; }
+
+.day-head h2 { font-family: var(--font-wall); font-weight: 900; font-size: 1.85rem; line-height: 1.25; }
+.day-head p { margin-top: 0.15rem; color: var(--ink-soft); font-size: 0.9375rem; }
+
+/* 每天一條密集資訊帶 */
+.band {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.9rem;
+  margin-bottom: 1.4rem;
+  background: var(--night);
+  color: var(--wall);
+  border-radius: 3px;
+}
+.band div { padding: 0.55rem 0.7rem; border-right: 1px solid #33435a; min-width: 0; }
+.band div:last-child { border-right: 0; }
+.band dt { font-size: 0.75rem; color: var(--star); font-weight: 500; }
+.band dd { font-size: 0.8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+
+/* ── 站點：房子 ── */
+.stops { display: grid; gap: 0.9rem; }
+.stop { display: grid; grid-template-columns: 4.1rem 1fr; column-gap: 0.75rem; }
+.stop-time { display: grid; grid-template-rows: auto 1fr; justify-items: center; }
+.time { font-family: var(--font-plate); font-size: 1.25rem; line-height: 1.2; padding-top: 0.55rem; }
+.time--word { font-family: var(--font-wall); font-weight: 700; font-size: 1rem; padding-top: 0.75rem; }
+.stair {
+  width: 0;
+  margin-top: 0.4rem;
+  border-left: 2px dotted var(--line);
+  transform-origin: top;
+}
+.stop:last-child .stair { display: none; }
+
+.house {
+  position: relative;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  padding: 1.1rem 3.6rem 0.85rem 0.9rem;
+}
+.house::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px -1.5px auto;
+  height: 0.6rem;
+  background: var(--day);
+  border-radius: 2px 2px 0 0;
+}
+.house h3 { font-family: var(--font-wall); font-weight: 700; font-size: 1.1rem; line-height: 1.35; }
+.house .note { margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.55; }
+
+.stop--main .house { padding-top: 1.35rem; }
+.stop--main .house::before { height: 0.8rem; }
+.stop--main .house h3 { font-weight: 900; font-size: 1.45rem; }
+.stop--main .time {
+  /* 墨色字在藍色底上對比 3.42，字要大於 24px 才算大字（AA 門檻 3:1） */
+  font-size: 1.6rem;
+  background: var(--day);
+  padding: 0.3rem 0.3rem 0.15rem;
+  margin-top: 0.3rem;
+  border-radius: 2px;
+}
+.stop--main .time--word { font-size: 1.05rem; }
+
+.stop--supply .house { border-style: dashed; padding-top: 0.75rem; padding-bottom: 0.7rem; }
+.stop--supply .house::before { display: none; }
+.stop--supply .house h3 { font-size: 1rem; font-weight: 700; }
+
+.booking, .map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.booking { margin-top: 0.5rem; padding: 0.2rem 0.55rem; border: 1.5px solid var(--ink); border-radius: 3px; }
+.booking svg, .map-link svg {
+  width: 0.95rem; height: 0.95rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.map-link { display: flex; width: fit-content; min-height: 44px; margin-top: 0.15rem; margin-bottom: -0.5rem; }
+
+/* 下一站 */
+.next-tag { display: none; }
+.stop[data-next] .next-tag {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.05rem 0.5rem;
+  background: var(--ink);
+  color: var(--star);
+  font-family: var(--font-wall);
+  font-weight: 900;
+  font-size: 0.8125rem;
+  border-radius: 2px;
+}
+.stop[data-next] .house { box-shadow: 0 6px 16px -6px rgb(30 42 58 / 0.35); }
+
+/* ── 蓋章 ── */
+.stamp {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.55rem;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  border: 2px dashed var(--line);
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--line);
+  -webkit-tap-highlight-color: transparent;
+}
+.stamp-ink { font-family: var(--font-wall); font-weight: 900; font-size: 1rem; transform: rotate(-12deg); }
+.stamp[aria-pressed="true"] { border: 2.5px solid var(--stamp); color: var(--stamp); }
+.stamp[aria-pressed="true"] .stamp-ink { font-size: 1.15rem; }
+.stamp[aria-pressed="true"] { transform: rotate(-6deg); }
+.stamp:active { transform: scale(0.94); }
+
+.backup {
+  margin-top: 1.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--ink);
+  background: var(--ground);
+  border-radius: 3px;
+  font-size: 0.9rem;
+}
+.backup strong { font-family: var(--font-wall); margin-right: 0.6em; }
+.day-cost { margin-top: 1rem; color: var(--ink-soft); font-size: 0.875rem; }
+
+/* ── 總覽 ── */
+.board + .board { margin-top: 1.75rem; }
+.board h2 {
+  font-family: var(--font-wall);
+  font-weight: 900;
+  font-size: 1.4rem;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 3px solid var(--ink);
+}
+.facts div { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.75rem; padding: 0.4rem 0; border-bottom: 1px solid #d5dadf; }
+.facts dt { font-weight: 700; }
+.facts .num { font-size: 1.05rem; }
+.board > .note { margin-top: 0.6rem; color: var(--ink-soft); font-size: 0.875rem; }
+.todos li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.6rem; padding: 0.45rem 0; align-items: start; }
+.todos .box { width: 1.1rem; height: 1.1rem; margin-top: 0.25rem; border: 2px solid var(--ink); border-radius: 2px; }
+.todos .done .box { background: var(--day-4); }
+.todos .when { display: block; color: var(--ink-soft); font-size: 0.8125rem; }
+.food-area + .food-area { margin-top: 1rem; }
+.food-area h3 {
+  display: inline-block;
+  font-family: var(--font-wall);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  padding: 0.05rem 0.55rem;
+  background: var(--ink);
+  color: var(--wall);
+  border-radius: 2px;
+  margin-bottom: 0.35rem;
+}
+.food li { padding: 0.45rem 0; border-bottom: 1px solid #d5dadf; }
+.food strong { font-family: var(--font-wall); font-weight: 700; }
+.food .note { color: var(--ink-soft); font-size: 0.875rem; }
+.food a { font-weight: 500; white-space: nowrap; }
+
+.foot { padding: 1.5rem 1.25rem 2.5rem; color: var(--ink-soft); font-size: 0.8125rem; text-align: center; }
+.foot code { font-size: 0.8125rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panels, .terrace-bar { transition: none; }
+}

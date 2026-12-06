@@ -1,0 +1,22 @@
+{
+  "name": "trips",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "motion": "^15.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

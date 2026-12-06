@@ -1,0 +1,140 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Hill from '../../trips/busan/Hill.astro';
+import Stop from '../../trips/busan/Stop.astro';
+import { dayLabel, summarizeCosts } from '../../lib/trip';
+import '../../trips/busan/busan.css';
+
+const entry = await getEntry('trips', 'busan-2027-04');
+if (!entry) throw new Error('找不到 trips/busan-2027-04/trip.json');
+const trip = entry.data;
+// 釜山的配色與台階只準備了五天
+if (trip.days.length > 5) throw new Error('釜山頁只支援 5 天，要多一天得先在 busan.css 補 --day-6 和台階欄數');
+
+const first = dayLabel(trip.start);
+const last = dayLabel(trip.end);
+const dates = `${trip.start.slice(5, 7).replace(/^0/, '')}.${first.day} – ${trip.end.slice(5, 7).replace(/^0/, '')}.${last.day}`;
+
+const foodAreas = [...new Set(trip.food.map((f) => f.area))];
+const fonts = 'https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap';
+---
+<Base title={`${trip.title} ${trip.subtitle}｜行程`} description={`${trip.title} ${trip.start} 到 ${trip.end} 的行程`} themeColor="#1E2A3A" fontsHref={fonts}>
+  <div
+    class="busan"
+    data-trip-root
+    data-trip-id={entry.id}
+    data-start={trip.start}
+    data-end={trip.end}
+    data-tz={trip.timezone}
+    data-lat={trip.location.latitude}
+    data-lon={trip.location.longitude}
+    data-currency={trip.currency.code}
+    data-currency-symbol={trip.currency.symbol}
+  >
+    <Hill title={trip.title} dates={dates} subtitle={trip.subtitle} />
+
+    <nav class="terraces" aria-label="行程分頁">
+      <div role="tablist" aria-label="日期">
+        <button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" class="terrace terrace--overview" style="--step: 0">
+          <span class="terrace-num">總覽</span>
+          <span class="terrace-day">行前</span>
+          <span class="terrace-bar" aria-hidden="true"></span>
+        </button>
+        {trip.days.map((day, i) => {
+          const label = dayLabel(day.date);
+          return (
+            <button type="button" role="tab" id={`tab-${i + 1}`} aria-controls={`panel-${i + 1}`} aria-selected="false" tabindex="-1" class="terrace" style={`--day: var(--day-${i + 1}); --step: ${i + 1}`}>
+              <span class="terrace-num">{label.day}</span>
+              <span class="terrace-day">{label.weekday}<span class="visually-hidden">，{day.title}</span></span>
+              <span class="terrace-bar" aria-hidden="true"></span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
+
+    <main class="panels" data-panels>
+      <section role="tabpanel" id="panel-0" aria-labelledby="tab-0" class="panel panel--overview" style="--day: var(--ink)">
+        <div class="board">
+          <h2>出發前</h2>
+          <dl class="facts">
+            {trip.flights.map((f) => (<div><dt>{f.label}</dt><dd><span class="num">{f.time}</span> {f.detail}</dd></div>))}
+            <div><dt>住宿</dt><dd>{trip.hotel.name ?? `還沒訂（${trip.hotel.area}）`}</dd></div>
+            <div><dt>匯率</dt><dd data-fx>讀取中</dd></div>
+          </dl>
+          {trip.hotel.note && <p class="note">{trip.hotel.note}</p>}
+        </div>
+
+        <div class="board">
+          <h2>要先做的事</h2>
+          <ul class="todos">
+            {trip.todos.map((t) => (
+              <li class:list={{ done: t.done }}>
+                <span class="box" aria-hidden="true"></span>
+                <span>{t.text}{t.when && <span class="when">{t.when}</span>}</span>
+                <span class="visually-hidden">{t.done ? '（已完成）' : '（未完成）'}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="board">
+          <h2>想吃的</h2>
+          {foodAreas.map((area) => (
+            <section class="food-area" aria-label={area}>
+              <h3>{area}</h3>
+              <ul class="food">
+                {trip.food.filter((f) => f.area === area).map((f) => (
+                  <li>
+                    <p><strong>{f.name}</strong>　{f.dish}</p>
+                    <p class="note">{f.verdict} <a href={f.url} target="_blank" rel="noopener">{f.source}<span class="visually-hidden">（新分頁）</span></a></p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+
+      {trip.days.map((day, i) => {
+        const label = dayLabel(day.date);
+        const cost = summarizeCosts(day.stops);
+        return (
+          <section role="tabpanel" id={`panel-${i + 1}`} aria-labelledby={`tab-${i + 1}`} class="panel" data-date={day.date} style={`--day: var(--day-${i + 1})`} inert>
+            <div class="day-head">
+              <h2>{day.title}</h2>
+              <p>第 {i + 1} 天・{label.monthDay}（{label.weekday}）</p>
+            </div>
+            <dl class="band">
+              <div><dt>交通</dt><dd>{day.transit ?? '待補'}</dd></div>
+              <div><dt>訂位</dt><dd>{day.booking ?? '不用'}</dd></div>
+              <div><dt>天氣</dt><dd data-weather-for={day.date}>出發前 15 天更新</dd></div>
+            </dl>
+            <ol class="stops">
+              {day.stops.map((stop, j) => <Stop stop={stop} id={`d${i + 1}-s${j + 1}`} stampId={`${day.date}:${stop.name}`} />)}
+            </ol>
+            {day.backup && <p class="backup"><strong>備案</strong>{day.backup}</p>}
+            <p class="day-cost">
+              花費：{cost.missing === day.stops.length ? '待補' : `已知 ${trip.currency.symbol}${cost.known.toLocaleString('zh-TW')}${cost.missing ? `，另有 ${cost.missing} 筆待補` : ''}`}
+            </p>
+          </section>
+        );
+      })}
+    </main>
+
+    <footer class="foot">
+      <p>行程正本是 <code>trips/{entry.id}/plan.md</code>；店家評價附原文出處。</p>
+    </footer>
+  </div>
+
+  <script>
+    import { initTripPage } from '../../scripts/trip-page';
+    import { initBusanMotion } from '../../trips/busan/busan-motion';
+
+    const root = document.querySelector<HTMLElement>('[data-trip-root]');
+    if (!root) throw new Error('找不到 [data-trip-root]');
+    initBusanMotion(root);
+    initTripPage(root);
+  </script>
+</Base>
