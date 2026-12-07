@@ -19,7 +19,7 @@
     { "text": "訂機票（候選：華航 CI 188／CI 187）", "when": null, "done": false },
     { "text": "訂天空膠囊列車（4/12 週一，尾浦往青沙浦）", "when": "2027 年 3 月中", "done": false },
     { "text": "決定飯店並下訂", "when": null, "done": true },
-    { "text": "轉 Richart 的方案（飯店 4/5 扣款前）", "when": "2027/4/3", "done": false },
+    { "text": "轉 Richart 的方案（飯店 4/5 扣款前）", "when": "2027 年 4 月 3 日", "done": false },
     { "text": "確認 4/10 新世界百貨是否公休（Spa Land 跟著休；4 月休店日還沒公布）", "when": "2027 年 3 月底", "done": false },
     { "text": "手機裝 Naver Map 和 Catch Table", "when": "出發前", "done": false }
   ],
@@ -43,7 +43,7 @@
       "date": "2027-04-11",
       "area": "南浦",
       "title": "老街與市場",
-      "transit": "1 號線（西面↔南浦）",
+      "transit": "2 號線到西面，轉 1 號線到南浦",
       "booking": null,
       "backup": null,
       "stops": [

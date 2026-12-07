@@ -46,6 +46,8 @@ test.describe('分頁切換', () => {
     for (const [i, title] of ['廣安里・汗蒸幕與無人機', '南浦・老街與市場', '海雲台・海岸列車', '影島・海邊與夕陽', '西面・最後採買'].entries()) {
       // 分頁按鈕上直接看得到地區，不用點進去
       await expect(page.locator(`#tab-${i + 1}`)).toContainText(title.split('・')[0]);
+      // 星期從畫面上拿掉了，但螢幕報讀還要念得到
+      await expect(page.locator(`#tab-${i + 1}`)).toHaveAccessibleName(/週[日一二三四五六]/);
       await page.locator(`#tab-${i + 1}`).click();
       await expect(page.locator(`#tab-${i + 1}`)).toHaveAttribute('aria-selected', 'true');
       await expect(page.locator(`#panel-${i + 1} h2`)).toHaveText(title);
