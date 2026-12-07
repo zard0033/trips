@@ -46,7 +46,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Ch
           return (
             <button type="button" role="tab" id={`tab-${i + 1}`} aria-controls={`panel-${i + 1}`} aria-selected="false" tabindex="-1" class="terrace" style={`--day: var(--day-${i + 1}); --step: ${i + 1}`}>
               <span class="terrace-num">{label.day}</span>
-              <span class="terrace-day">{label.weekday}<span class="visually-hidden">，{day.area}・{day.title}</span></span>
+              <span class="terrace-day">{day.area}<span class="visually-hidden">，週{label.weekday}，{day.title}</span></span>
               <span class="terrace-bar" aria-hidden="true"></span>
             </button>
           );
