@@ -3,7 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 
 const PAGE = 'busan-2027-04/';
 const BEFORE_TRIP = new Date('2027-03-01T10:00:00+09:00');
-const DAY1_2PM = new Date('2027-04-10T14:00:00+09:00');
+// 13:50 放行李那站到 14:20 前都還算下一站，所以停在 14:25：下一站應該是 14:30 的 Spa Land
+const DAY1_AFTERNOON = new Date('2027-04-10T14:25:00+09:00');
 
 async function stubApis(page: Page, opts: { fx?: 'ok' | 'fail'; weather?: 'ok' | 'fail' } = {}) {
   await page.route('**/api.exchangerate-api.com/**', (route) =>
@@ -31,7 +32,7 @@ test.describe('預設分頁與下一站', () => {
   });
 
   test('旅途中打開是今天，下一站標在 14:30', async ({ page }) => {
-    await open(page, DAY1_2PM);
+    await open(page, DAY1_AFTERNOON);
     await expect(page.getByRole('tab', { name: /10/ })).toHaveAttribute('aria-selected', 'true');
     const next = page.locator('#panel-1 [data-next]');
     await expect(next).toHaveCount(1);
@@ -66,7 +67,7 @@ test.describe('分頁切換', () => {
   });
 
   test('整頁高度跟著目前那天，不被其他天撐高', async ({ page }) => {
-    await open(page, DAY1_2PM);
+    await open(page, DAY1_AFTERNOON);
     const { doc, body } = await page.evaluate(() => ({ doc: document.documentElement.scrollHeight, body: document.body.scrollHeight }));
     expect(doc).toBe(body);
     const trackH = await page.locator('[data-panels]').evaluate((el) => el.getBoundingClientRect().height);
@@ -82,7 +83,7 @@ test.describe('長時間開著與文字時段', () => {
   });
 
   test('頁面一直開著，回到前景時下一站跟著時間更新', async ({ page }) => {
-    await open(page, DAY1_2PM);
+    await open(page, DAY1_AFTERNOON);
     await expect(page.locator('#panel-1 [data-next]')).toContainText('新世界 Spa Land');
     await page.clock.setFixedTime(new Date('2027-04-10T19:40:00+09:00'));
     await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
@@ -109,7 +110,7 @@ test.describe('蓋章', () => {
     });
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await open(page, DAY1_2PM);
+    await open(page, DAY1_AFTERNOON);
     await expect(page.locator('[data-fx]')).toHaveText('₩1,000 ≈ NT$23.4');
     const stamp = page.locator('[data-stamp-id="2027-04-10:金海機場落地"]');
     await stamp.click();
@@ -118,7 +119,7 @@ test.describe('蓋章', () => {
   });
 
   test('蓋了之後重新整理還在，再按一次可以取消', async ({ page }) => {
-    await open(page, DAY1_2PM);
+    await open(page, DAY1_AFTERNOON);
     const stamp = page.locator('[data-stamp-id="2027-04-10:金海機場落地"]');
     await expect(stamp).toHaveAttribute('aria-pressed', 'false');
     await stamp.click();
@@ -166,13 +167,13 @@ test.describe('無障礙與版面', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    await open(page, DAY1_2PM);
+    await open(page, DAY1_AFTERNOON);
     await page.waitForLoadState('networkidle');
     expect(errors).toEqual([]);
   });
 
   test('所有按鈕與地圖連結高度至少 44px', async ({ page }) => {
-    await open(page, DAY1_2PM);
+    await open(page, DAY1_AFTERNOON);
     const small = await page.locator('#panel-1 button, #panel-1 .map-link, [role="tab"]').evaluateAll((els) =>
       els.map((el) => ({ text: el.textContent?.trim(), h: el.getBoundingClientRect().height })).filter((x) => x.h < 44));
     expect(small).toEqual([]);
@@ -180,7 +181,7 @@ test.describe('無障礙與版面', () => {
 
   test('320px 寬沒有水平溢出', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
-    await open(page, DAY1_2PM);
+    await open(page, DAY1_AFTERNOON);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
@@ -191,7 +192,7 @@ test.describe('無障礙與版面', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant');
   });
 
-  for (const [name, at] of [['總覽', BEFORE_TRIP], ['Day 1', DAY1_2PM]] as const) {
+  for (const [name, at] of [['總覽', BEFORE_TRIP], ['Day 1', DAY1_AFTERNOON]] as const) {
     test(`${name}：沒有 WCAG 2.1 AA 違規`, async ({ page }) => {
       await open(page, at);
       await page.waitForLoadState('networkidle');
