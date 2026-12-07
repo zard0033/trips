@@ -11,13 +11,14 @@
     { "label": "回程", "time": "4/14 20:00", "detail": "金海機場起飛" }
   ],
   "hotel": {
-    "name": null,
-    "area": "西面",
-    "note": "4 晚總價 NT$15,000 以內。候選：Avani Central Busan、阿班 Arban、索拉利亞西鐵、東橫 INN 西面。"
+    "name": "Avani Central Busan",
+    "area": "國際金融中心・釜山銀行站",
+    "note": "4/10 入住、4/14 退房，Trip.com 已訂。4 晚總價 NT$17,465，含早餐；還沒付款，2027/4/5 扣款，4/3 先轉 Richart 的方案。2 號線，走路到站約 10 分鐘；往西 2 站到西面，往東直達 Spa Land、廣安里、海雲台。"
   },
   "todos": [
     { "text": "訂天空膠囊列車（4/12 週一，尾浦往青沙浦）", "when": "2027 年 3 月中", "done": false },
-    { "text": "決定飯店並下訂", "when": null, "done": false },
+    { "text": "決定飯店並下訂", "when": null, "done": true },
+    { "text": "轉 Richart 的方案（飯店 4/5 扣款前）", "when": "2027/4/3", "done": false },
     { "text": "確認 4/10 新世界百貨是否公休（Spa Land 跟著休）", "when": null, "done": false },
     { "text": "手機裝 Naver Map 和 Catch Table", "when": "出發前", "done": false }
   ],
@@ -29,9 +30,9 @@
       "booking": "豚笑 Catch Table 抽號",
       "backup": "下雨：Spa Land 跟 Day 4 對調。",
       "stops": [
-        { "time": "11:10", "name": "金海機場落地", "kind": "stop", "note": "輕軌到沙上，出站後轉 2 號線往西面，約 1 小時。", "map": "김해국제공항" },
-        { "time": "13:00", "name": "西面放行李・豬肉湯飯", "kind": "supply", "note": "安木或松亭三代豬肉湯飯。", "map": "서면역" },
-        { "time": "14:30", "name": "新世界 Spa Land", "kind": "main", "note": "2 號線 Centum City 站。一次最多待 4 小時，超時另外加錢；週六人多。", "map": "스파랜드 센텀시티" },
+        { "time": "11:10", "name": "金海機場落地", "kind": "stop", "note": "輕軌到沙上，出站後轉 2 號線到國際金融中心・釜山銀行站，約 1 小時。", "map": "김해국제공항" },
+        { "time": "13:00", "name": "飯店放行李・西面豬肉湯飯", "kind": "supply", "note": "放完行李回頭坐 2 站到西面，吃安木或松亭三代豬肉湯飯。", "map": "서면역" },
+        { "time": "14:30", "name": "新世界 Spa Land", "kind": "main", "note": "2 號線 Centum City 站，從西面往東坐。一次最多待 4 小時，超時另外加錢；週六人多。", "map": "스파랜드 센텀시티" },
         { "time": "18:30", "name": "廣安里晚餐", "kind": "stop", "note": "豚笑（炸豬排）或水邊豬肉湯飯廣安里本店。", "booking": "豚笑要先用 Catch Table 抽號", "map": "광안리해수욕장" },
         { "time": "20:00", "name": "廣安里無人機秀", "kind": "main", "note": "每週六 20:00、22:00。可能因天氣取消，前一天或當天公告。", "map": "광안리해수욕장" }
       ]
