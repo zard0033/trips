@@ -141,6 +141,9 @@ ul, ol { list-style: none; }
 .panel > * { max-width: var(--column); margin-inline: auto; }
 
 .day-head h2 { font-family: var(--font-wall); font-weight: 900; font-size: 1.85rem; line-height: 1.25; }
+/* 地區放大當主標，主題退成第二行，路上一眼先看到今天在哪一區 */
+.day-head .day-area { display: block; }
+.day-head .day-theme { display: block; font-size: 1.25rem; font-weight: 700; }
 .day-head p { margin-top: 0.15rem; color: var(--ink-soft); font-size: 0.9375rem; }
 
 /* 每天一條密集資訊帶 */

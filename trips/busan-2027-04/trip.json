@@ -26,6 +26,7 @@
   "days": [
     {
       "date": "2027-04-10",
+      "area": "廣安里",
       "title": "汗蒸幕與無人機",
       "transit": "輕軌＋2 號線",
       "booking": "豚笑 Catch Table 抽號",
@@ -40,7 +41,8 @@
     },
     {
       "date": "2027-04-11",
-      "title": "南浦老街",
+      "area": "南浦",
+      "title": "老街與市場",
       "transit": "1 號線（西面↔南浦）",
       "booking": null,
       "backup": null,
@@ -53,6 +55,7 @@
     },
     {
       "date": "2027-04-12",
+      "area": "海雲台",
       "title": "海岸列車",
       "transit": "2 號線到海雲台",
       "booking": "天空膠囊列車（待訂）",
@@ -67,7 +70,8 @@
     },
     {
       "date": "2027-04-13",
-      "title": "影島海邊",
+      "area": "影島",
+      "title": "海邊與夕陽",
       "transit": null,
       "booking": null,
       "backup": "想輕鬆一點：改成廣安里散步加咖啡廳。",
@@ -81,6 +85,7 @@
     },
     {
       "date": "2027-04-14",
+      "area": "西面",
       "title": "最後採買",
       "transit": "2 號線＋輕軌",
       "booking": null,

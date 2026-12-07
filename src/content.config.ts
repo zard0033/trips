@@ -40,6 +40,8 @@ const trips = defineCollection({
     todos: z.array(z.object({ text: z.string(), when: z.string().nullable(), done: z.boolean() })),
     days: z.array(z.object({
       date: isoDate,
+      // 那天主要待的地區，標題上第一眼看到
+      area: z.string().min(1),
       title: z.string(),
       transit: z.string().nullable(),
       booking: z.string().nullable(),

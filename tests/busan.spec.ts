@@ -43,7 +43,7 @@ test.describe('預設分頁與下一站', () => {
 test.describe('分頁切換', () => {
   test('點每一天都切到對的面板', async ({ page }) => {
     await open(page, BEFORE_TRIP);
-    for (const [i, title] of ['汗蒸幕與無人機', '南浦老街', '海岸列車', '影島海邊', '最後採買'].entries()) {
+    for (const [i, title] of ['廣安里・汗蒸幕與無人機', '南浦・老街與市場', '海雲台・海岸列車', '影島・海邊與夕陽', '西面・最後採買'].entries()) {
       await page.locator(`#tab-${i + 1}`).click();
       await expect(page.locator(`#tab-${i + 1}`)).toHaveAttribute('aria-selected', 'true');
       await expect(page.locator(`#panel-${i + 1} h2`)).toHaveText(title);
