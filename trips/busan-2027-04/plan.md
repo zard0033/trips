@@ -34,7 +34,7 @@
 
 ### Day 2｜4/11（日）南浦
 
-- 早上 甘川洞文化村（早點去，人比較少）
+- 睡飽再出門（第 1 天很早起；甘川洞文化村要爬坡，2026-12-07 拿掉）
 - 中午 札嘎其市場吃午餐，接著逛南浦洞、BIFF 廣場（糖餅）、國際市場
 - 傍晚 釜山塔（龍頭山公園）看夜景
 - 晚餐在南浦（南浦雪濃湯等）
@@ -45,18 +45,22 @@
 - 青沙浦換海岸列車到松亭，午餐 31cm 海鮮刀削麵
 - 下午 海雲台海水浴場、海雲台市場（名品糖餅）
 - 傍晚 BUSAN X the SKY 看夕陽和夜景
+- 晚餐 搭 2 號線回飯店，順路在廣安站下車：尾浦家（海鮮）或溫香（手工蕎麥麵）。營業時間待確認
 
 ### Day 4｜4/13（二）影島
 
 - 白淺灘文化村（海邊步道、咖啡廳）
+- 午餐 影島大橋一帶（絕影路）：明星一隻雞（11:00–22:30）或 ARP 早午餐（11:30–16:00）。只有攻略文介紹，沒有網友實評
 - Arte Museum Busan
 - 傍晚 松島海上纜車看夕陽
+- 晚餐 回西面：文化烤腸（開到凌晨，回飯店只差 2 站）
 
 （備案：想輕鬆一點，可以改成廣安里散步加咖啡廳。海東龍宮寺沒有排進去，想去可以接在 Day 3 的松亭後面。）
 
 ### Day 5｜4/14（三）回程
 
 - 睡飽、退房寄放行李
+- 午餐 西面冷麵（辣拌麵配餃子）或味贊王（烤肉）；走之前到 Baguette Factory 買麵包（晚去會賣光）
 - 田浦咖啡街、西面最後採買（Olive Young：用 Naver Map 搜「올리브영 서면」找最近的店）
 - 17:00 回飯店拿行李出發，18:00 前到機場
 
@@ -93,6 +97,8 @@ Avani Central Busan，4/10 入住、4/14 退房，Trip.com 訂（[訂房頁](htt
 - 尾浦家（廣安里店，海鮮）〔PTT 遊記〕
 - 溫香（廣安里，手工蕎麥麵）：有繁體中文菜單。〔Dcard〕
 - 味贊王（西面，烤肉）：店員幫烤，好吃但不驚艷。〔Dcard〕
+- 明星一隻雞（影島，명성닭한마리）：一隻雞鍋，11:00–22:30。〔攻略文〕
+- ARP（影島，아르프）：早午餐，11:30–16:00，週五到週日開到 20:00。〔攻略文〕
 
 點心、麵包
 - BAKE BACK（廣安里，麻糬麵包）：只開 11:00–18:00。〔Dcard〕
@@ -106,5 +112,5 @@ Threads 要登入才能看，沒有抓到內容。
 - PTT：[帶爸媽小孩玩釜山 四天三夜行程紀錄](https://www.ptt.cc/bbs/Korea_Travel/M.1796098949.A.57D.html)、[第一次去釜山行程請益](https://www.ptt.cc/bbs/Korea_Travel/M.1793936079.A.3D5.html)
 - Dcard：[釜山週末獨旅](https://www.dcard.tw/f/travel/p/262020944)、[釜山5天4夜食記](https://www.dcard.tw/f/korea_travel/p/259019875)、[釜山5天4夜 膠囊列車與無人機](https://www.dcard.tw/f/travel/p/261992142)、[釜山住宿推薦](https://www.dcard.tw/f/korea_travel/p/262419124)
 - 交通與景點：[釜山市政府 無人機燈光秀](https://www.busan.go.kr/zht/bsevents/1713170)、[Funliday 藍線公園預約](https://www.funliday.com/posts/?p=9749)、[Funliday 機場巴士](https://www.funliday.com/posts/busan-gimhae-airport-limousinebus/)、[Funtime 交通攻略](https://www.funtime.com.tw/blog/funtime/busan-transit-guide)、[Pelago Spa Land](https://www.pelago.com/zh/activity/pq4ta-busan-spa-land-centum-city-ticket-busan/)、[Creatrip Spa Land 休館日](https://creatrip.com/zh-HK/blog/5621)
-- 美食：[Creatrip 釜山美食](https://creatrip.com/news/798)、[Funliday 豬肉湯飯](https://www.funliday.com/posts/?p=32316)
+- 美食：[Creatrip 釜山美食](https://creatrip.com/news/798)、[Funliday 豬肉湯飯](https://www.funliday.com/posts/?p=32316)、[Funliday 影島一日遊](https://www.funliday.com/posts/busan_yeongdo/)
 - 住宿：[bring-you 西面飯店](https://www.bring-you.info/?p=49867)、[vivianexplore 釜山住宿](https://vivianexplore.tw/busan-hotels/)、[Hotels.com 東橫 INN 西面](https://zh.hotels.com/en/ho370552/toyoko-inn-busan-seo-myeon-busan-south-korea)

@@ -45,8 +45,7 @@
       "booking": null,
       "backup": null,
       "stops": [
-        { "time": "早上", "name": "甘川洞文化村", "kind": "main", "note": "早點去，人比較少。", "map": "감천문화마을" },
-        { "time": "中午", "name": "札嘎其市場午餐", "kind": "supply", "map": "자갈치시장" },
+        { "time": "中午", "name": "札嘎其市場午餐", "kind": "supply", "note": "睡飽再出門。", "map": "자갈치시장" },
         { "time": "下午", "name": "南浦洞・BIFF 廣場・國際市場", "kind": "stop", "note": "BIFF 廣場的糖餅很有名。", "map": "BIFF광장" },
         { "time": "傍晚", "name": "釜山塔", "kind": "main", "note": "在龍頭山公園，看夜景。", "map": "부산타워" },
         { "time": "晚上", "name": "南浦晚餐", "kind": "supply", "note": "南浦雪濃湯。", "map": "남포동" }
@@ -62,7 +61,8 @@
         { "time": "上午", "name": "天空膠囊列車", "kind": "main", "note": "尾浦搭到青沙浦，靠海那側視野比較好。", "booking": "官網預約，3 月中開訂（開放時間待確認）", "map": "해운대 블루라인파크 미포정거장" },
         { "time": "中午", "name": "松亭 31cm 海鮮刀削麵", "kind": "supply", "note": "青沙浦換海岸列車到松亭。", "map": "송정해수욕장" },
         { "time": "下午", "name": "海雲台海水浴場・海雲台市場", "kind": "stop", "note": "名品糖餅，排隊約 15 分鐘。", "map": "해운대시장" },
-        { "time": "傍晚", "name": "BUSAN X the SKY", "kind": "main", "note": "看夕陽和夜景。", "map": "부산엑스더스카이" }
+        { "time": "傍晚", "name": "BUSAN X the SKY", "kind": "main", "note": "看夕陽和夜景。", "map": "부산엑스더스카이" },
+        { "time": "晚上", "name": "廣安里晚餐", "kind": "supply", "note": "搭 2 號線回飯店，順路在廣安站下車。尾浦家（海鮮）或溫香（手工蕎麥麵，有中文菜單）；營業時間待確認。", "map": "광안역" }
       ]
     },
     {
@@ -73,8 +73,10 @@
       "backup": "想輕鬆一點：改成廣安里散步加咖啡廳。",
       "stops": [
         { "time": "上午", "name": "白淺灘文化村", "kind": "main", "note": "海邊步道和咖啡廳。", "map": "흰여울문화마을" },
+        { "time": "中午", "name": "影島午餐", "kind": "supply", "note": "影島大橋一帶：明星一隻雞（11:00–22:30）或 ARP 早午餐（11:30–16:00）。只有攻略文介紹，沒有網友實評。", "map": "명성닭한마리" },
         { "time": "下午", "name": "Arte Museum Busan", "kind": "stop", "map": "아르떼뮤지엄 부산" },
-        { "time": "傍晚", "name": "松島海上纜車", "kind": "main", "note": "看夕陽。", "map": "송도해상케이블카" }
+        { "time": "傍晚", "name": "松島海上纜車", "kind": "main", "note": "看夕陽。", "map": "송도해상케이블카" },
+        { "time": "晚上", "name": "西面晚餐", "kind": "supply", "note": "文化烤腸，開到凌晨；兩人點三人份約 ₩80,000。回飯店只差 2 站。", "map": "서면역" }
       ]
     },
     {
@@ -86,6 +88,7 @@
       "stops": [
         { "time": "上午", "name": "退房、寄放行李", "kind": "supply" },
         { "time": "上午", "name": "田浦咖啡街", "kind": "stop", "map": "전포카페거리" },
+        { "time": "中午", "name": "西面午餐", "kind": "supply", "note": "西面冷麵（辣拌麵配餃子）或味贊王（烤肉）。走之前到 Baguette Factory 買麵包，晚去會賣光。", "map": "서면역" },
         { "time": "中午", "name": "西面最後採買", "kind": "stop", "note": "Olive Young：Naver Map 搜「올리브영 서면」找最近的店。", "map": "올리브영 서면" },
         { "time": "17:00", "name": "回飯店拿行李出發", "kind": "supply" },
         { "time": "18:00", "name": "抵達金海機場", "kind": "main", "note": "20:00 起飛。", "map": "김해국제공항" }
@@ -104,6 +107,8 @@
     { "name": "尾浦家", "area": "廣安里", "dish": "海鮮", "verdict": "PTT 遊記在廣安里吃的海鮮店。", "source": "PTT", "url": "https://www.ptt.cc/bbs/Korea_Travel/M.1796098949.A.57D.html" },
     { "name": "溫香", "area": "廣安里", "dish": "手工蕎麥麵", "verdict": "有繁體中文菜單。", "source": "Dcard", "url": "https://www.dcard.tw/f/travel/p/262020944" },
     { "name": "味贊王", "area": "西面", "dish": "烤肉", "verdict": "店員幫烤，好吃但不驚艷。", "source": "Dcard", "url": "https://www.dcard.tw/f/korea_travel/p/259019875" },
+    { "name": "明星一隻雞", "area": "影島", "dish": "一隻雞鍋", "verdict": "11:00–22:30。只有攻略文介紹，沒有網友實評。", "source": "攻略文", "url": "https://www.funliday.com/posts/busan_yeongdo/" },
+    { "name": "ARP", "area": "影島", "dish": "早午餐", "verdict": "11:30–16:00，週五到週日開到 20:00。只有攻略文介紹。", "source": "攻略文", "url": "https://www.funliday.com/posts/busan_yeongdo/" },
     { "name": "BAKE BACK", "area": "廣安里", "dish": "麻糬麵包", "verdict": "作者私心推薦；只開 11:00–18:00。", "source": "Dcard", "url": "https://www.dcard.tw/f/travel/p/262020944" },
     { "name": "Baguette Factory", "area": "西面", "dish": "奶油鹼水麵包", "verdict": "晚去會賣光。", "source": "Dcard", "url": "https://www.dcard.tw/f/travel/p/262020944" },
     { "name": "海雲台名品糖餅", "area": "海雲台", "dish": "糖餅", "verdict": "排隊約 15 分鐘。", "source": "Dcard", "url": "https://www.dcard.tw/f/korea_travel/p/259019875" }
