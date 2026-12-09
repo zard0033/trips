@@ -4,14 +4,15 @@
 
 ## 已確定
 
+- 機票：中華航空經濟艙，已訂（價格待補）。
+  - 去程：4/10（六）06:15 桃園 → 09:30 金海，2 小時 15 分（航班號待補）。
+  - 回程 CI 187：4/14（三）20:00 金海 → 21:20 桃園，2 小時 20 分。
 - 住宿：Avani Central Busan，4/10–4/14 共 4 晚，Trip.com 已訂（2026-12-07）。在 2 號線國際金融中心・釜山銀行站，西面往東 2 站。4 晚總價 NT$17,465，含早餐；還沒付款，2027/4/5 扣款。
 - 汗蒸幕排第 1 天，落地後去放鬆。
 
 ## 待決定
 
-- [ ] 機票（候選，還沒訂，價格待補）：中華航空經濟艙，A321neo。
-  - 去程 CI 188：4/10（六）07:55 桃園 → 11:15 金海，2 小時 20 分。
-  - 回程 CI 187：4/14（三）20:00 金海 → 21:20 桃園，2 小時 20 分。
+- [ ] 4/10 凌晨怎麼到桃園機場：06:15 起飛，假設提前 2 小時，約 04:15 到機場。機捷首班大約 06:00 才從台北車站開，來不及。可行的選項：國光 1819 台北轉運站→機場有深夜班次，大約一小時一班，時刻要再查；或自己開車、叫車、前一晚住機場附近。
 - [ ] 每天的花費估算（交通、餐飲、門票、住宿），做網站前補齊。
 - [ ] 4/10 是否碰到新世界百貨每月公休日（Spa Land 跟著休）。2026-12-07 查過：百貨每月休一天、日子每月不同，Spa Land 跟著休；2027 年 4 月的休店日還沒公布。2027 年 3 月底再查新世界百貨官網或打客服（電話待確認）。
 
@@ -26,10 +27,10 @@
 
 ### Day 1｜4/10（六）廣安里・汗蒸幕與無人機
 
-- 11:15 金海機場落地（CI 188） → 輕軌到沙上，轉 2 號線到西面（約 1 小時）
-- 13:00 左右 帶著行李在西面吃豬肉湯飯（安木或松亭三代）
-- 13:50 左右 往東坐 2 站到國際金融中心・釜山銀行站，飯店寄放行李（出站走路約 10 分鐘）
-- 14:30 新世界 Spa Land（從飯店那站繼續往東坐 2 號線到 Centum City 站，不走回頭路）。一次最多待 4 小時，超時另外加錢；週六人多
+- 09:30 金海機場落地（華航 06:15 那班） → 輕軌到沙上，轉 2 號線到西面（約 1 小時）
+- 11:15 左右 帶著行李在西面吃豬肉湯飯（松亭三代 24 小時營業；安木這麼早有沒有開還沒確認）
+- 12:05 左右 往東坐 2 站到國際金融中心・釜山銀行站，飯店寄放行李（出站走路約 10 分鐘）
+- 12:45 新世界 Spa Land（從飯店那站繼續往東坐 2 號線到 Centum City 站，不走回頭路）。一次最多待 4 小時，超時另外加錢；週六人多
 - 傍晚往回坐 3 站到廣安，吃晚餐（豚笑要先用 Catch Table 抽號；或水邊豬肉湯飯廣安里本店）
 - 20:00 廣安里無人機燈光秀（每週六；3–9 月場次為 20:00、22:00；可能因天氣取消，前一天或當天公告）
 
@@ -113,6 +114,6 @@ Threads 要登入才能看，沒有抓到內容。
 
 - PTT：[帶爸媽小孩玩釜山 四天三夜行程紀錄](https://www.ptt.cc/bbs/Korea_Travel/M.1796098949.A.57D.html)、[第一次去釜山行程請益](https://www.ptt.cc/bbs/Korea_Travel/M.1793936079.A.3D5.html)
 - Dcard：[釜山週末獨旅](https://www.dcard.tw/f/travel/p/262020944)、[釜山5天4夜食記](https://www.dcard.tw/f/korea_travel/p/259019875)、[釜山5天4夜 膠囊列車與無人機](https://www.dcard.tw/f/travel/p/261992142)、[釜山住宿推薦](https://www.dcard.tw/f/korea_travel/p/262419124)
-- 交通與景點：[釜山市政府 無人機燈光秀](https://www.busan.go.kr/zht/bsevents/1713170)、[Funliday 藍線公園預約](https://www.funliday.com/posts/?p=9749)、[Funliday 機場巴士](https://www.funliday.com/posts/busan-gimhae-airport-limousinebus/)、[Funtime 交通攻略](https://www.funtime.com.tw/blog/funtime/busan-transit-guide)、[Pelago Spa Land](https://www.pelago.com/zh/activity/pq4ta-busan-spa-land-centum-city-ticket-busan/)、[Creatrip Spa Land 休館日](https://creatrip.com/zh-HK/blog/5621)
+- 交通與景點：[釜山市政府 無人機燈光秀](https://www.busan.go.kr/zht/bsevents/1713170)、[Funliday 藍線公園預約](https://www.funliday.com/posts/?p=9749)、[Funliday 機場巴士](https://www.funliday.com/posts/busan-gimhae-airport-limousinebus/)、[Funtime 交通攻略](https://www.funtime.com.tw/blog/funtime/busan-transit-guide)、[Pelago Spa Land](https://www.pelago.com/zh/activity/pq4ta-busan-spa-land-centum-city-ticket-busan/)、[Creatrip Spa Land 休館日](https://creatrip.com/zh-HK/blog/5621)、[tripool 機捷首末班車](https://www.tripool.app/zh-TW/articles/taiwan-taoyuan-airport-mrt)、[trvlogue 國光 1819](https://www.trvlogue.com/zh-Hant/taoyuan-taipei-bus-1819-guide)
 - 美食：[Creatrip 釜山美食](https://creatrip.com/news/798)、[Funliday 豬肉湯飯](https://www.funliday.com/posts/?p=32316)、[Funliday 影島一日遊](https://www.funliday.com/posts/busan_yeongdo/)
 - 住宿：[bring-you 西面飯店](https://www.bring-you.info/?p=49867)、[vivianexplore 釜山住宿](https://vivianexplore.tw/busan-hotels/)、[Hotels.com 東橫 INN 西面](https://zh.hotels.com/en/ho370552/toyoko-inn-busan-seo-myeon-busan-south-korea)

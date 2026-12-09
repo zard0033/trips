@@ -3,8 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 
 const PAGE = 'busan-2027-04/';
 const BEFORE_TRIP = new Date('2027-03-01T10:00:00+09:00');
-// 13:50 放行李那站到 14:20 前都還算下一站，所以停在 14:25：下一站應該是 14:30 的 Spa Land
-const DAY1_AFTERNOON = new Date('2027-04-10T14:25:00+09:00');
+// 12:05 放行李那站到 12:35 前都還算下一站，所以停在 12:40：下一站應該是 12:45 的 Spa Land
+const DAY1_AFTERNOON = new Date('2027-04-10T12:40:00+09:00');
 
 async function stubApis(page: Page, opts: { fx?: 'ok' | 'fail'; weather?: 'ok' | 'fail' } = {}) {
   await page.route('**/api.exchangerate-api.com/**', (route) =>
@@ -31,7 +31,7 @@ test.describe('預設分頁與下一站', () => {
     await expect(page.locator('[data-countdown]')).toHaveText('還有 40 天出發');
   });
 
-  test('旅途中打開是今天，下一站標在 14:30', async ({ page }) => {
+  test('旅途中打開是今天，下一站標在 12:45', async ({ page }) => {
     await open(page, DAY1_AFTERNOON);
     await expect(page.getByRole('tab', { name: /10/ })).toHaveAttribute('aria-selected', 'true');
     const next = page.locator('#panel-1 [data-next]');
