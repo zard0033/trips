@@ -39,3 +39,7 @@ export function summarizeCosts(stops: readonly Stop[]): CostSummary {
 export function naverMapUrl(query: string): string {
   return `https://map.naver.com/p/search/${encodeURIComponent(query)}`;
 }
+
+export function googleMapsUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}

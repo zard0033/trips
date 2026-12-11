@@ -19,7 +19,7 @@ const stop = z.object({
   kind: z.enum(['main', 'stop', 'supply']),
   note: z.string().optional(),
   booking: z.string().optional(),
-  // Naver Map 搜尋字串，不放座標，避免捏造位置
+  // 地圖搜尋字串（韓國用 Naver、日本用 Google），不放座標，避免捏造位置
   map: z.string().optional(),
   // 金額未知就不填；版面會顯示「待補」，總計不把空值當 0
   cost: z.number().nonnegative().nullable().optional(),

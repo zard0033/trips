@@ -1,0 +1,61 @@
+---
+// 頁首四個場景疊在一起，由 .kumamoto[data-theme] 決定顯示哪一個。
+interface Props {
+  title: string;
+  dates: string;
+  subtitle: string;
+}
+const { title, dates, subtitle } = Astro.props;
+---
+<header class="hero">
+  <div class="scene scene--aso" aria-hidden="true">
+    <svg class="land" viewBox="0 0 390 200" preserveAspectRatio="none">
+      <path d="M0 150L60 134 120 142 190 128 240 100 300 72 336 90 356 80 390 104V200H0z" fill="#1d2a1c" />
+      <path d="M0 160Q90 136 190 158T390 148V200H0z" fill="#3f8f3a" />
+      <path d="M0 182Q130 160 260 180T390 176V200H0z" fill="#2c6a29" />
+    </svg>
+    <svg class="art art--aso" viewBox="0 0 150 170">
+      <path d="M62 46q-6-22 13-26q2-18 22-17q20 4 11 22q-13 15-28 9z" fill="#fff" />
+      <path d="M8 170C36 164 44 112 62 108H84C102 112 112 164 142 170z" fill="#6db84a" />
+    </svg>
+  </div>
+
+  <div class="scene scene--castle" aria-hidden="true">
+    <svg class="art art--castle" viewBox="168 20 222 170">
+      <g fill="#17181a">
+        <path d="M228 56q45-4 70-28q25 24 70 28l-20 6v28h-100V62z" />
+        <path d="M204 106q60-6 94-26q34 20 94 26l-24 6v28H228v-28z" />
+      </g>
+      <path d="M260 68h76v10h-76zM240 118h116v10H240z" fill="#f4f4f0" />
+      <path d="M168 190q40-10 52-50h156q12 38 40 50z" fill="#8a8578" />
+      <path d="M214 160h168M196 176h200M248 140l10 18-14 16 8 16M310 140l-8 18 14 16-6 16M356 158l8 18-10 14" fill="none" stroke="#4c493f" stroke-width="3" />
+    </svg>
+  </div>
+
+  <div class="scene scene--kurokawa" aria-hidden="true">
+    <span class="rod"></span>
+    <span class="noren"><i></i><i></i><i></i></span>
+    <svg viewBox="0 0 120 90" class="art steam">
+      <path d="M30 44c-10-12 10-18 0-32M60 44c-10-12 10-18 0-32M90 44c-10-12 10-18 0-32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+      <path d="M12 54h96c0 22-20 32-48 32S12 76 12 54z" fill="#fff" />
+    </svg>
+  </div>
+
+  <div class="scene scene--eat" aria-hidden="true">
+    <svg class="art art--eat" viewBox="0 0 180 190">
+      <path d="M0 190V104Q90 -10 180 104v86h-20v-78Q90 28 20 112v78z" fill="#fff" />
+      <path d="M32 190v-70Q90 54 148 120v70h-14v-64Q90 80 46 126v64z" fill="#ffd23f" />
+      <g fill="#ffd23f">
+        <ellipse cx="72" cy="140" rx="15" ry="20" />
+        <ellipse cx="110" cy="148" rx="15" ry="20" />
+      </g>
+      <path d="M64 117h16v6H64zM64 157h16v6H64zM102 125h16v6h-16zM102 165h16v6h-16zM71 96h2v21h-2zM109 98h2v27h-2z" fill="#1c1c1c" />
+    </svg>
+  </div>
+
+  <div class="hero-title">
+    <h1>{title}</h1>
+    <p><span class="dates">{dates}</span>{subtitle}</p>
+    <p class="countdown" data-countdown></p>
+  </div>
+</header>

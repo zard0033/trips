@@ -1,0 +1,104 @@
+{
+  "title": "熊本",
+  "subtitle": "6天5夜",
+  "start": "2027-05-23",
+  "end": "2027-05-28",
+  "timezone": "Asia/Tokyo",
+  "location": { "latitude": 32.8031, "longitude": 130.7079 },
+  "currency": { "code": "JPY", "symbol": "¥" },
+  "flights": [
+    { "label": "去程", "time": "5/23 15:00", "detail": "星宇 JX316 台中（2 航廈）起飛，18:15 抵達熊本" },
+    { "label": "回程", "time": "5/28 19:15", "detail": "星宇 JX317 熊本起飛，20:45 抵達台中（2 航廈）" }
+  ],
+  "hotel": {
+    "name": null,
+    "area": "熊本市區",
+    "note": "5/23 入住、5/28 退房，共 5 晚。"
+  },
+  "todos": [
+    { "text": "訂機票（星宇 JX316／JX317）", "when": null, "done": true },
+    { "text": "決定飯店並下訂", "when": null, "done": false },
+    { "text": "查熊本出發到阿蘇、黑川溫泉的巴士或一日團", "when": null, "done": false },
+    { "text": "確認機票的行李額度", "when": null, "done": false },
+    { "text": "填 Visit Japan Web", "when": "出發前", "done": false }
+  ],
+  "days": [
+    {
+      "date": "2027-05-23",
+      "area": "市區",
+      "title": "抵達熊本",
+      "transit": "機場巴士",
+      "booking": null,
+      "backup": null,
+      "stops": [
+        { "time": "18:15", "name": "熊本機場落地", "kind": "stop", "note": "機場巴士到市區約 55–60 分、約 ¥1,000。", "map": "熊本空港" },
+        { "time": "晚上", "name": "市區晚餐", "kind": "supply", "note": "飯店定了再挑店。" }
+      ]
+    },
+    {
+      "date": "2027-05-24",
+      "area": "熊本城",
+      "title": "城與商店街",
+      "transit": "市區電車（路線待確認）",
+      "booking": null,
+      "backup": null,
+      "stops": [
+        { "time": "上午", "name": "熊本城", "kind": "main", "note": "地震後 2026/8/13 重新開放。", "map": "熊本城" },
+        { "time": "中午", "name": "櫻之馬場 城彩苑", "kind": "supply", "note": "城下的午餐和小吃。", "map": "桜の馬場 城彩苑" },
+        { "time": "下午", "name": "下通商店街", "kind": "stop", "map": "下通商店街 熊本" }
+      ]
+    },
+    {
+      "date": "2027-05-25",
+      "area": "阿蘇",
+      "title": "草原與外輪山",
+      "transit": "待確認（巴士或一日團）",
+      "booking": null,
+      "backup": "交通排不成：改市區輕鬆走。",
+      "stops": [
+        { "time": "上午", "name": "草千里", "kind": "main", "note": "海拔約 1,100m，比市區涼，帶件外套。中岳火口目前不開放，不排。", "map": "草千里ヶ浜" },
+        { "time": "中午", "name": "阿蘇午餐", "kind": "supply", "note": "店家待確認。" },
+        { "time": "下午", "name": "大觀峰", "kind": "main", "note": "從外輪山看阿蘇。", "map": "大観峰" }
+      ]
+    },
+    {
+      "date": "2027-05-26",
+      "area": "黑川",
+      "title": "溫泉街",
+      "transit": "待確認（巴士或一日團）",
+      "booking": null,
+      "backup": null,
+      "stops": [
+        { "time": "中午", "name": "黑川溫泉", "kind": "main", "note": "溫泉街散步、泡湯。", "map": "黒川温泉" },
+        { "time": "晚上", "name": "回市區晚餐", "kind": "supply" }
+      ]
+    },
+    {
+      "date": "2027-05-27",
+      "area": "水前寺",
+      "title": "彈性日",
+      "transit": "市區電車（路線待確認）",
+      "booking": null,
+      "backup": null,
+      "stops": [
+        { "time": "上午", "name": "水前寺成趣園", "kind": "main", "map": "水前寺成趣園" },
+        { "time": "下午", "name": "自由時間", "kind": "stop", "note": "休息或逛街。想去博多：新幹線約 33 分，單程自由席 ¥5,310。" }
+      ]
+    },
+    {
+      "date": "2027-05-28",
+      "area": "熊本站",
+      "title": "伴手禮與回家",
+      "transit": "機場巴士",
+      "booking": null,
+      "backup": null,
+      "stops": [
+        { "time": "上午", "name": "退房、寄放行李", "kind": "supply" },
+        { "time": "中午", "name": "熊本站買伴手禮", "kind": "stop", "map": "熊本駅" },
+        { "time": "16:00", "name": "往熊本機場", "kind": "supply", "note": "機場巴士約 55–60 分。", "map": "熊本空港" },
+        { "time": "19:15", "name": "JX317 起飛", "kind": "stop", "note": "20:45 抵達台中。" }
+      ]
+    }
+  ],
+  "food": []
+}

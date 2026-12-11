@@ -1,0 +1,33 @@
+---
+import type { Stop } from '../../lib/trip';
+import { googleMapsUrl } from '../../lib/trip';
+
+interface Props {
+  stop: Stop;
+  /** 頁面內的元素 id（依位置） */
+  id: string;
+  /** 打卡存檔用的 key，跟位置無關，行程插入新站也不會錯位 */
+  stampId: string;
+}
+const { stop, id, stampId } = Astro.props;
+---
+<li class={`stop stop--${stop.kind}`} data-time={stop.time}>
+  <article class="card" aria-labelledby={`${id}-name`}>
+    <div class="card-body">
+      <p class="when"><span class="next-tag">下一站</span>{stop.time}</p>
+      <h3 id={`${id}-name`}>{stop.name}</h3>
+      {stop.note && <p class="note">{stop.note}</p>}
+      {stop.booking && <p class="booking">訂位：{stop.booking}</p>}
+      {stop.map && (
+        <a class="map-link" href={googleMapsUrl(stop.map)} target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4.2-4.5-7.7a4.5 4.5 0 0 1 9 0c0 3.5-4.5 7.7-4.5 7.7Z" /><circle cx="8" cy="6.8" r="1.6" /></svg>
+          看地圖<span class="visually-hidden">：{stop.name}（Google 地圖，新分頁）</span>
+        </a>
+      )}
+    </div>
+    <button type="button" class="stamp" data-stamp-id={stampId}>
+      <span class="stamp-ink"><span class="stamp-off">打卡</span><span class="stamp-on">到了</span></span>
+      <span class="visually-hidden">：{stop.name}</span>
+    </button>
+  </article>
+</li>
