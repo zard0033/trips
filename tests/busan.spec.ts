@@ -38,6 +38,7 @@ test.describe('預設分頁與下一站', () => {
     await expect(next).toHaveCount(1);
     await expect(next).toContainText('新世界 Spa Land');
     await expect(next.getByText('下一站')).toBeVisible();
+    await expect(page.locator('[data-countdown]')).toHaveText('今天是旅程第 1 天');
   });
 });
 

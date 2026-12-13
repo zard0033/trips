@@ -16,11 +16,11 @@ if (trip.days.length !== 6) throw new Error('熊本頁的分頁列是照 6 天�
 const THEME_BY_DATE: Record<string, string> = {
   '2027-05-24': 'castle',
   '2027-05-25': 'aso',
-  '2027-05-26': 'kurokawa',
+  '2027-05-26': 'garden',
 };
 const themeOf = (date: string) => THEME_BY_DATE[date] ?? 'eat';
 // 天氣只抓熊本市區一個點，山上的日子要講清楚
-const MOUNTAIN = new Set(['aso', 'kurokawa']);
+const MOUNTAIN = new Set(['aso']);
 
 const monthDay = (d: string) => dayLabel(d).monthDay;
 const fonts = 'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@500;700;900&display=swap';

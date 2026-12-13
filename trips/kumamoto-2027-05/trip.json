@@ -18,7 +18,7 @@
   "todos": [
     { "text": "訂機票（星宇 JX316／JX317）", "when": null, "done": true },
     { "text": "決定飯店並下訂", "when": null, "done": false },
-    { "text": "查熊本出發到阿蘇、黑川溫泉的巴士或一日團", "when": null, "done": false },
+    { "text": "查熊本出發到阿蘇的巴士或一日團", "when": null, "done": false },
     { "text": "確認機票的行李額度", "when": null, "done": false },
     { "text": "填 Visit Japan Web", "when": "出發前", "done": false }
   ],
@@ -63,26 +63,27 @@
     },
     {
       "date": "2027-05-26",
-      "area": "黑川",
-      "title": "溫泉街",
-      "transit": "待確認（巴士或一日團）",
+      "area": "水前寺",
+      "title": "庭園與市電",
+      "transit": "市區電車（均一 ¥200）",
       "booking": null,
       "backup": null,
       "stops": [
-        { "time": "中午", "name": "黑川溫泉", "kind": "main", "note": "溫泉街散步、泡湯。", "map": "黒川温泉" },
-        { "time": "晚上", "name": "回市區晚餐", "kind": "supply" }
+        { "time": "上午", "name": "水前寺成趣園", "kind": "main", "note": "3–10 月約 7:30–18:00。門票待確認。", "map": "水前寺成趣園" },
+        { "time": "中午", "name": "午餐", "kind": "supply", "note": "店家待確認。" },
+        { "time": "下午", "name": "熊本熊廣場", "kind": "main", "note": "免費，約 1 小時。水前寺公園搭市電約 15 分到水道町，下車走約 1 分。週二公休。", "map": "くまモンスクエア" }
       ]
     },
     {
       "date": "2027-05-27",
-      "area": "水前寺",
+      "area": "市區",
       "title": "彈性日",
-      "transit": "市區電車（路線待確認）",
+      "transit": "待確認",
       "booking": null,
       "backup": null,
       "stops": [
-        { "time": "上午", "name": "水前寺成趣園", "kind": "main", "map": "水前寺成趣園" },
-        { "time": "下午", "name": "自由時間", "kind": "stop", "note": "休息或逛街。想去博多：新幹線約 33 分，單程自由席 ¥5,310。" }
+        { "time": "上午", "name": "自由時間", "kind": "stop", "note": "睡晚一點、逛下通或補買伴手禮。" },
+        { "time": "下午", "name": "博多（想去再去）", "kind": "stop", "note": "新幹線約 33 分，單程自由席 ¥5,310。不去就留在市區休息。", "map": "博多駅" }
       ]
     },
     {

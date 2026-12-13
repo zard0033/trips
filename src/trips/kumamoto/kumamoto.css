@@ -1,5 +1,5 @@
 /* 熊本篇：一副骨架、四套皮。皮由 [data-theme] 決定：頁首看 .kumamoto，內容看各天的面板。
-   給長輩看：內文 18px 起、按鈕 48px 起、深色字配淺底。 */
+   給長輩看：內文 18px 起、分頁文字 16px 起、按鈕 48px 起、深色字配淺底。 */
 :root {
   --ink: #17181a;
   --ink-soft: #3d4046;
@@ -23,55 +23,54 @@ ul, ol { list-style: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .kumamoto[data-theme="aso"], .panel[data-theme="aso"] {
-  --accent: #2c6a29; --on-accent: #fff; --mark: #f2c230; --card: #fff; --card-edge: #3f8f3a; --ground: #f1f8ee;
+  --accent: #2c6a29; --on-accent: #fff; --mark: #f2c230; --card: #fff; --card-edge: #3f8f3a; --ground: #f1f8ee; --rule: #b9c9b4;
 }
 .kumamoto[data-theme="castle"], .panel[data-theme="castle"] {
-  --accent: #17181a; --on-accent: #fff; --mark: #e2b33c; --card: #dedbd2; --card-edge: #55524a; --ground: #f4f4f0;
+  --accent: #17181a; --on-accent: #fff; --mark: #e2b33c; --card: #dedbd2; --card-edge: #55524a; --ground: #f4f4f0; --rule: #cfcdc5;
 }
-.kumamoto[data-theme="kurokawa"], .panel[data-theme="kurokawa"] {
-  --accent: #1f3a6b; --on-accent: #fff; --mark: #ffd9a0; --card: #e6bd88; --card-edge: #5a3416; --ground: #f2f2ef;
+.kumamoto[data-theme="garden"], .panel[data-theme="garden"] {
+  --accent: #1f5f6b; --on-accent: #fff; --mark: #f2d16b; --card: #fff; --card-edge: #1f5f6b; --ground: #e9f3f4; --rule: #b7d2d4;
 }
 .kumamoto[data-theme="eat"], .panel[data-theme="eat"] {
-  --accent: #b3241a; --on-accent: #fff; --mark: #ffd23f; --card: #fff; --card-edge: #1c1c1c; --ground: #fff1c2;
+  --accent: #c92a1d; --on-accent: #fff; --mark: #ffd23f; --card: #fff; --card-edge: #1c1c1c; --ground: #ffd23f; --rule: rgb(28 28 28 / 0.3);
 }
 
 /* ── 頁首場景 ── */
-.hero { position: relative; height: 15rem; overflow: hidden; }
+.hero { position: relative; height: 13rem; overflow: hidden; }
 /* 場景上的白字要有實色底，場景淡入中也看得清楚 */
-.kumamoto[data-theme="kurokawa"] .hero { background: #1f3a6b; }
-.kumamoto[data-theme="eat"] .hero { background: #b3241a; }
+.kumamoto[data-theme="eat"] .hero { background: #c92a1d; }
 .scene { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s var(--ease-out); }
 .scene svg { position: absolute; bottom: 0; }
-/* 地形鋪滿整寬；主圖固定靠右，左上角留給標題 */
+/* 地形鋪滿整寬；主圖靠右，桌機時收在內容欄的右緣，左上角留給標題 */
 .scene .land { left: 0; width: 100%; height: 100%; }
-.scene .art { right: 0; height: auto; }
-.art--aso { width: 10rem; }
+.scene .art { right: max(0px, calc(50% - 18rem)); height: auto; }
+.art--aso { width: min(11rem, 52%); }
 .art--castle { width: min(55%, 15rem); }
+.art--garden { width: min(11rem, 52%); }
 .art--eat { width: min(45%, 12rem); }
 .kumamoto[data-theme="aso"] .scene--aso,
 .kumamoto[data-theme="castle"] .scene--castle,
-.kumamoto[data-theme="kurokawa"] .scene--kurokawa,
+.kumamoto[data-theme="garden"] .scene--garden,
 .kumamoto[data-theme="eat"] .scene--eat { opacity: 1; }
 .scene--aso { background: #8fd0f0; }
 .scene--castle { background: #cfe0e8; }
-.scene--kurokawa { background: #e6bd88; }
-.scene--eat { background: #b3241a; }
-.rod { position: absolute; inset: 0 0 auto; height: 0.9rem; background: #5a3416; }
-.noren { position: absolute; inset: 0.9rem 0 2.5rem; display: grid; grid-template-columns: 3.4fr 1fr 1fr; gap: 6px; }
-.noren i { background: #1f3a6b; }
-.scene--kurokawa .steam { width: 7rem; right: 0.75rem; bottom: 2.75rem; }
+.scene--garden { background: #dfeee9; }
+.scene--eat { background: #c92a1d; }
 
-.hero-title { position: relative; max-width: var(--column); margin-inline: auto; padding: 1.4rem 1.25rem 0; }
-.hero h1 { font-size: 4.25rem; line-height: 1.05; }
+.hero-title { position: relative; max-width: var(--column); margin-inline: auto; padding: 1.1rem 1.25rem 0; }
+.hero h1 { font-size: 3.75rem; line-height: 1.05; }
 .hero p { font-size: 1.125rem; font-weight: 900; }
 .hero .dates { margin-right: 0.8em; font-variant-numeric: tabular-nums; }
 .hero .countdown { min-height: 1.6em; }
-.kumamoto[data-theme="kurokawa"] .hero-title,
 .kumamoto[data-theme="eat"] .hero-title { color: #fff; }
 
 /* ── 日期分頁 ── */
 .days { position: sticky; top: 0; z-index: 5; background: var(--ink); }
 .days [role="tablist"] { display: grid; grid-template-columns: repeat(7, 1fr); max-width: var(--column); margin-inline: auto; }
+/* 窄螢幕一格不夠放 16px 的地區名，分成兩列 */
+@media (max-width: 359.98px) {
+  .days [role="tablist"] { grid-template-columns: repeat(4, 1fr); }
+}
 .day {
   appearance: none; border: 0; background: none; color: #fff; font: inherit; cursor: pointer;
   min-height: 4.25rem; min-width: 0; padding: 0.4rem 0; display: grid; align-content: center; justify-items: center;
@@ -79,7 +78,7 @@ ul, ol { list-style: none; }
 }
 .day-num { font-size: 1.375rem; font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .day:first-child .day-num { font-size: 1.0625rem; }
-.day-area { font-size: 0.8125rem; line-height: 1.3; white-space: nowrap; }
+.day-area { font-size: 1rem; line-height: 1.3; white-space: nowrap; }
 .day[aria-selected="true"] { background: var(--mark); color: var(--ink); }
 .day:focus-visible { outline-color: #fff; outline-offset: -4px; }
 .day[aria-selected="true"]:focus-visible { outline-color: var(--ink); }
@@ -93,16 +92,17 @@ ul, ol { list-style: none; }
   transition: height 0.3s var(--ease-out);
 }
 .panels::-webkit-scrollbar { display: none; }
-.panel { position: relative; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; background: var(--ground); padding: 1.5rem 1rem 3rem; }
+.panel { position: relative; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; background: var(--ground); padding: 1.1rem 1rem 3rem; }
 .panel > * { max-width: var(--column); margin-inline: auto; }
 
-.day-head h2 { line-height: 1.2; }
-.head-area { display: block; font-size: 2.75rem; color: var(--accent); }
-.head-title { display: block; font-size: 1.5rem; }
-.day-head p { margin-top: 0.25rem; color: var(--ink-soft); }
+/* 地區和主題併成一行，第一屏要留給下一站 */
+.day-head h2 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.7rem; line-height: 1.2; }
+.head-area { font-size: 2.5rem; color: var(--accent); }
+.head-title { font-size: 1.25rem; }
+.day-head p { color: var(--ink-soft); }
 
-.band { margin-block: 1rem 1.25rem; padding: 0.35rem 1rem; background: var(--accent); color: var(--on-accent); border-radius: 6px; }
-.band div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem; padding: 0.35rem 0; }
+.band { margin-block: 0.7rem 1rem; padding: 0.2rem 1rem; background: var(--accent); color: var(--on-accent); border-radius: 6px; }
+.band div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem; padding: 0.3rem 0; }
 .band dt { font-weight: 900; }
 .band dd { overflow-wrap: anywhere; }
 
@@ -120,6 +120,14 @@ ul, ol { list-style: none; }
 .stop[data-next] .next-tag { display: inline-block; padding: 0 0.6rem; background: var(--ink); color: #fff; border-radius: 4px; }
 .stop[data-next] .card { border-width: 5px; border-color: var(--ink); box-shadow: 0 10px 20px -10px rgb(23 24 26 / 0.55); }
 
+/* 今天已經走過的站收成一列，下一站才會出現在手機第一屏 */
+.stop:has(~ .stop[data-next]) .note,
+.stop:has(~ .stop[data-next]) .map-link { display: none; }
+.stop:has(~ .stop[data-next]) .card-body { padding-block: 0.4rem; }
+.stop:has(~ .stop[data-next]) h3 { font-size: 1.25rem; }
+.stop:has(~ .stop[data-next]) .stamp { min-height: 3.5rem; }
+.stop:has(~ .stop[data-next]) .stamp-ink { width: 2.75rem; height: 2.75rem; font-size: 1rem; }
+
 /* 打卡鈕佔卡片右側整欄，好按 */
 .stamp {
   appearance: none; border: 0; border-left: 3px dashed var(--card-edge); background: none; color: var(--ink);
@@ -134,14 +142,19 @@ ul, ol { list-style: none; }
 .stamp[aria-pressed="true"] .stamp-ink { background: #b3241a; border-color: #b3241a; color: #fff; rotate: -8deg; }
 .stamp:active .stamp-ink { scale: 0.94; }
 
-/* 熊本城：石垣一塊塊往下砌，邊角不齊 */
-.panel[data-theme="castle"] .card { border-width: 4px; border-radius: 14px 4px 18px 6px; }
-.panel[data-theme="castle"] .stop:nth-child(even) .card { border-radius: 5px 18px 6px 14px; }
-/* 黑川：掛著的木牌 */
-.panel[data-theme="kurokawa"] .stops { gap: 1.75rem; padding-top: 0.75rem; }
-.panel[data-theme="kurokawa"] .stop { position: relative; }
-.panel[data-theme="kurokawa"] .stop::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 4px; height: 1.75rem; margin-left: -2px; background: var(--card-edge); }
-.panel[data-theme="kurokawa"] .card { border-radius: 22px; }
+/* 熊本城：站點是石垣，一塊塊錯開往上疊，石縫是共用的邊 */
+.panel[data-theme="castle"] .stops { gap: 0; }
+.panel[data-theme="castle"] .card { border-radius: 8px; margin-top: -3px; }
+.panel[data-theme="castle"] .stop:first-child .card { margin-top: 0; }
+.panel[data-theme="castle"] .stop:nth-child(odd) .card { margin-right: 1.25rem; }
+.panel[data-theme="castle"] .stop:nth-child(even) .card { margin-left: 1.25rem; }
+.panel[data-theme="castle"] .head-area { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 0.3rem; text-underline-offset: 0.18em; }
+.panel[data-theme="castle"] .band dt { color: var(--mark); }
+/* 水前寺：庭園裡的飛石，站與站之間踩一顆 */
+.panel[data-theme="garden"] .stops { gap: 1.4rem; }
+.panel[data-theme="garden"] .stop { position: relative; }
+.panel[data-theme="garden"] .stop + .stop::before { content: ""; position: absolute; left: 50%; top: -1.1rem; width: 2.2rem; height: 0.8rem; margin-left: -1.1rem; border-radius: 50%; background: #9a968c; }
+.panel[data-theme="garden"] .card { border-radius: 28px; }
 /* 阿蘇：草原上的白牌 */
 .panel[data-theme="aso"] .card { border-radius: 4px; }
 /* 吃和逛：餐券，打卡欄是票根，兩端打洞 */
@@ -162,11 +175,11 @@ ul, ol { list-style: none; }
 .board + .board { margin-top: 2.5rem; }
 .board h2 { font-size: 2rem; margin-bottom: 0.5rem; padding-bottom: 0.25rem; border-bottom: 4px solid var(--accent); }
 .draft { font-weight: 900; margin-bottom: 0.5rem; }
-.facts > div { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid #b9c9b4; }
+.facts > div { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
 .facts dt { font-weight: 900; }
 .facts strong { display: block; font-size: 1.375rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-.sub { display: block; color: var(--ink-soft); font-size: 1rem; }
-.todos li { display: grid; grid-template-columns: 1.75rem 1fr; gap: 0.7rem; padding: 0.7rem 0; border-bottom: 1px solid #b9c9b4; }
+.sub { display: block; color: var(--ink-soft); font-size: 1.125rem; }
+.todos li { display: grid; grid-template-columns: 1.75rem 1fr; gap: 0.7rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
 .todos .box { width: 1.5rem; height: 1.5rem; margin-top: 0.15rem; border: 2.5px solid var(--ink); border-radius: 4px; display: grid; place-items: center; }
 .todos .done .box { background: var(--mark); }
 .todos .box svg { width: 1rem; height: 1rem; fill: none; stroke: var(--ink); stroke-width: 2.5; }

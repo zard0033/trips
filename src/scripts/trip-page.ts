@@ -151,7 +151,7 @@ function refreshNow(root: HTMLElement, cfg: TripConfig): number {
   if (countdown) {
     const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
     if (now.date < cfg.start) countdown.textContent = `還有 ${days(now.date, cfg.start)} 天出發`;
-    else if (now.date <= cfg.end) countdown.textContent = `旅程第 ${days(cfg.start, now.date) + 1} 天`;
+    else if (now.date <= cfg.end) countdown.textContent = `今天是旅程第 ${days(cfg.start, now.date) + 1} 天`;
     else countdown.textContent = '旅程已結束';
   }
   return index;

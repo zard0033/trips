@@ -1,6 +1,6 @@
 import { animate } from 'motion';
 
-const THEMES = ['aso', 'castle', 'kurokawa', 'eat'];
+const THEMES = ['aso', 'castle', 'garden', 'eat'];
 
 // 熊本篇：換天時整頁換成那天的主角，打卡的字壓下去。
 export function initKumamotoMotion(root: HTMLElement): void {
